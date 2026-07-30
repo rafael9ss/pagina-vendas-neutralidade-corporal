@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import type { ProductPage } from './config'
 
@@ -16,6 +17,66 @@ export function Carousel({
 }: CarouselProps) {
   const loopItems = [...items, ...items]
   const durationSeconds = Math.max(28, (intervalMs * items.length) / 1000)
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track || typeof track.animate !== 'function') return
+
+    let motion: Animation | undefined
+    let resizeFrame = 0
+
+    const startMotion = () => {
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
+      const loopDistance = (track.scrollWidth + gap) / 2
+      if (loopDistance <= 0) return
+
+      motion?.cancel()
+      track.dataset.motionEngine = 'waapi'
+      motion = track.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)' },
+          { transform: `translate3d(-${loopDistance}px, 0, 0)` },
+        ],
+        {
+          duration: durationSeconds * 1000,
+          iterations: Number.POSITIVE_INFINITY,
+          easing: 'linear',
+        },
+      )
+      motion.play()
+    }
+
+    const scheduleRestart = () => {
+      window.cancelAnimationFrame(resizeFrame)
+      resizeFrame = window.requestAnimationFrame(startMotion)
+    }
+
+    const ensurePlaying = () => {
+      if (!document.hidden && motion?.playState !== 'running') {
+        motion?.play()
+      }
+    }
+
+    scheduleRestart()
+    const resizeObserver =
+      typeof ResizeObserver === 'undefined'
+        ? undefined
+        : new ResizeObserver(scheduleRestart)
+
+    resizeObserver?.observe(track)
+    document.addEventListener('visibilitychange', ensurePlaying)
+    window.addEventListener('pageshow', ensurePlaying)
+
+    return () => {
+      window.cancelAnimationFrame(resizeFrame)
+      resizeObserver?.disconnect()
+      document.removeEventListener('visibilitychange', ensurePlaying)
+      window.removeEventListener('pageshow', ensurePlaying)
+      motion?.cancel()
+      delete track.dataset.motionEngine
+    }
+  }, [durationSeconds, items.length])
 
   return (
     <div
@@ -25,7 +86,7 @@ export function Carousel({
       style={{ '--carousel-duration': `${durationSeconds}s` } as CSSProperties}
     >
       <div className="carousel__stage">
-        <div className="carousel__track">
+        <div className="carousel__track" ref={trackRef}>
           {loopItems.map((item, index) => {
             const isDuplicate = index >= items.length
             const itemIndex = index % items.length

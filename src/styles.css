@@ -512,6 +512,10 @@ p {
   will-change: transform;
 }
 
+.carousel__track[data-motion-engine='waapi'] {
+  animation: none !important;
+}
+
 .carousel__figure {
   width: var(--carousel-card-width);
   flex: 0 0 var(--carousel-card-width);
@@ -1623,25 +1627,27 @@ p {
   }
 
   .carousel__stage {
-    overflow-x: auto;
-    mask-image: none;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      black 3%,
+      black 97%,
+      transparent 100%
+    );
   }
 
-  .carousel__stage::-webkit-scrollbar {
-    display: none;
-  }
-
-  .carousel__track {
-    animation: none !important;
+  .carousel__track:not([data-motion-engine='waapi']) {
+    animation: carousel-marquee var(--carousel-duration) linear infinite !important;
+    animation-duration: var(--carousel-duration) !important;
+    animation-iteration-count: infinite !important;
   }
 
   .carousel__figure {
-    scroll-snap-align: center;
+    display: block;
   }
 
   .carousel__figure[aria-hidden='true'] {
-    display: none;
+    display: block;
   }
 }
