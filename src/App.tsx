@@ -153,10 +153,11 @@ function App() {
             <div className="hero__copy">
               <SectionMarker number="1" />
               <h1>
-                Sentir sintomas físicos da ansiedade, interpretá-los como sinais de algo grave
+                <span>Seu corpo não está com defeito. Ele está preso num ciclo de alerta</span>{' '}
+                <em>que você mesmo, sem querer, alimenta.</em>
               </h1>
               <p className="section-subheadline hero__subheadline">
-                e entrar em um ciclo de medo, hipervigilância e checagem constante do corpo, mesmo após exames médicos normais.
+                {'Esse padrão tem nome  e tem saída. Mas não pelo caminho que você está tentando.'}
               </p>
               <div className="hero__micro-proof" aria-hidden="true">
                 <Icon name="heart" />

@@ -1,5 +1,5 @@
-import { act, cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 import { App } from './App'
 import { buildCheckoutUrl, salesPageConfig } from './config'
 
@@ -29,10 +29,10 @@ describe('Página de vendas', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', {
-      name: 'Sentir sintomas físicos da ansiedade, interpretá-los como sinais de algo grave',
+      name: 'Seu corpo não está com defeito. Ele está preso num ciclo de alerta que você mesmo, sem querer, alimenta.',
     })).toBeTruthy()
     expect(screen.getByText(
-      'e entrar em um ciclo de medo, hipervigilância e checagem constante do corpo, mesmo após exames médicos normais.',
+      /Esse padrão tem nome\s+e tem saída\. Mas não pelo caminho que você está tentando\./,
     )).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Desafio 21 Dias' })).toBeTruthy()
     expect(screen.getByText(
@@ -100,21 +100,15 @@ describe('Página de vendas', () => {
     })
   })
 
-  it('avança o carrossel principal automaticamente', () => {
-    vi.useFakeTimers()
+  it('mantém uma faixa contínua automática com cópias para o loop', () => {
     render(<App />)
 
-    expect(screen.getByRole('img', {
-      name: salesPageConfig.productPages[0].alt,
-    })).toBeTruthy()
+    const carousel = document.querySelector('.carousel--single') as HTMLElement
+    const track = carousel?.querySelector('.carousel__track') as HTMLElement
+    const cards = carousel?.querySelectorAll('.carousel__figure')
 
-    act(() => {
-      vi.advanceTimersByTime(salesPageConfig.carouselIntervalMs)
-    })
-
-    expect(screen.getByRole('img', {
-      name: salesPageConfig.productPages[1].alt,
-    })).toBeTruthy()
-    vi.useRealTimers()
+    expect(track).toBeTruthy()
+    expect(carousel.style.getPropertyValue('--carousel-duration')).toBe('28.8s')
+    expect(cards).toHaveLength(salesPageConfig.productPages.length * 2)
   })
 })
