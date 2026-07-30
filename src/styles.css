@@ -412,17 +412,27 @@ p {
 
 .split {
   display: grid;
+  min-width: 0;
   align-items: center;
   gap: 48px;
 }
 
+.split > *,
+.promise-grid > * {
+  min-width: 0;
+}
+
 .section-copy {
+  width: 100%;
+  min-width: 0;
   max-width: 620px;
 }
 
 .cta {
   display: inline-flex;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 58px;
   align-items: center;
   justify-content: center;
@@ -445,6 +455,15 @@ p {
     transform 180ms var(--ease-out);
 }
 
+.cta span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cta svg {
+  flex: 0 0 auto;
+}
+
 .cta:hover {
   background: #2f6b57;
   box-shadow:
@@ -463,13 +482,16 @@ p {
   --carousel-gap: 16px;
   --carousel-card-width: min(78vw, 460px);
   width: 100%;
+  min-width: 0;
   max-width: 650px;
+  overflow: hidden;
   margin-inline: auto;
   user-select: none;
 }
 
 .carousel__stage {
   width: 100%;
+  min-width: 0;
   overflow: hidden;
   padding: 20px 0 28px;
   mask-image: linear-gradient(
@@ -488,12 +510,6 @@ p {
   gap: var(--carousel-gap);
   animation: carousel-marquee var(--carousel-duration) linear infinite;
   will-change: transform;
-}
-
-.carousel:hover .carousel__track,
-.carousel:focus-within .carousel__track,
-.carousel:active .carousel__track {
-  animation-play-state: paused;
 }
 
 .carousel__figure {
@@ -1517,8 +1533,8 @@ p {
   .carousel {
     --carousel-gap: 12px;
     --carousel-card-width: min(82vw, 360px);
-    width: calc(100% + 16px);
-    margin-left: -8px;
+    width: 100%;
+    margin-left: 0;
   }
 
   .carousel--gallery {
