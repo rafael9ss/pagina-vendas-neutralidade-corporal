@@ -29,11 +29,10 @@ function OfferAnchorButton({ label = checkoutLabel }: { label?: string }) {
   )
 }
 
-function SectionMarker({ number, label }: { number: string; label: string }) {
+function SectionMarker({ number }: { number: string }) {
   return (
     <div className="section-marker" aria-hidden="true">
-      <span>{number}</span>
-      <span>{label}</span>
+      <span>SEÇÃO {number}</span>
     </div>
   )
 }
@@ -109,21 +108,21 @@ function DeviceComposition() {
           <i />
         </div>
         <img
-          src="/app/biblioteca.webp"
-          alt="Biblioteca digital Neutralidade Corporal aberta no computador"
+          src="/app/leitor.webp"
+          alt="Desafio 21 Dias aberto no computador"
           loading="lazy"
-          width="826"
-          height="791"
+          width="1600"
+          height="798"
         />
       </figure>
       <figure className="device device--phone">
         <div className="device__speaker" />
         <img
-          src="/app/leitor.webp"
-          alt="Leitor digital do Desafio 21 Dias aberto no celular"
+          src="/app/biblioteca.webp"
+          alt="Biblioteca digital Neutralidade Corporal aberta no celular"
           loading="lazy"
-          width="1600"
-          height="798"
+          width="826"
+          height="791"
         />
       </figure>
     </div>
@@ -152,10 +151,13 @@ function App() {
           <div className="hero__decor hero__decor--two" aria-hidden="true" />
           <div className="container hero__grid">
             <div className="hero__copy">
-              <SectionMarker number="01" label="Dor principal" />
+              <SectionMarker number="1" />
               <h1>
-                Sentir sintomas físicos da ansiedade, interpretá-los como sinais de algo grave e entrar em um ciclo de medo, hipervigilância e checagem constante do corpo, mesmo após exames médicos normais.
+                Sentir sintomas físicos da ansiedade, interpretá-los como sinais de algo grave
               </h1>
+              <p className="section-subheadline hero__subheadline">
+                e entrar em um ciclo de medo, hipervigilância e checagem constante do corpo, mesmo após exames médicos normais.
+              </p>
               <div className="hero__micro-proof" aria-hidden="true">
                 <Icon name="heart" />
                 <span />
@@ -174,10 +176,11 @@ function App() {
         <section className="section section--product">
           <div className="container split split--product">
             <div className="section-copy">
-              <SectionMarker number="02" label="Produto principal" />
-              <h2>
-                Desafio 21 Dias — 30 Exercícios Práticos para Vencer os Sintomas Físicos da Ansiedade
-              </h2>
+              <SectionMarker number="2" />
+              <h2 className="section-title">Desafio 21 Dias</h2>
+              <p className="section-subheadline">
+                30 Exercícios Práticos para Vencer os Sintomas Físicos da Ansiedade
+              </p>
               <OfferAnchorButton label="Quero conhecer o Desafio 21 Dias" />
             </div>
             <Carousel
@@ -191,10 +194,13 @@ function App() {
         <section className="section section--deliverables">
           <div className="container">
             <div className="section-heading section-heading--centered">
-              <SectionMarker number="03" label="Entregáveis" />
-              <h2>
-                30 exercícios práticos organizados por palpitações, falta de ar, tontura, hipervigilância corporal e ciclo do medo. Cada exercício terá passo a passo de aplicação, indicação de quando usar, progressão simples para reduzir a reatividade às sensações físicas e fichas individuais com objetivo, instruções e tempo estimado de prática.
+              <SectionMarker number="3" />
+              <h2 className="section-title">
+                30 exercícios práticos organizados por palpitações, falta de ar, tontura, hipervigilância corporal e ciclo do medo.
               </h2>
+              <p className="section-subheadline">
+                Cada exercício terá passo a passo de aplicação, indicação de quando usar, progressão simples para reduzir a reatividade às sensações físicas e fichas individuais com objetivo, instruções e tempo estimado de prática.
+              </p>
             </div>
 
             <div className="deliverable-ribbon" aria-hidden="true">
@@ -220,10 +226,11 @@ function App() {
           <div className="container split split--format">
             <DeviceComposition />
             <div className="section-copy">
-              <SectionMarker number="04" label="Formato" />
-              <h2>
-                APP digital visual + versão pronta para imprimir, organizado em formato de desafio de 21 dias, com acesso imediato pelo celular ou computador.
-              </h2>
+              <SectionMarker number="4" />
+              <h2 className="section-title">PDF digital visual + versão pronta para imprimir</h2>
+              <p className="section-subheadline">
+                organizado em formato de desafio de 21 dias, com acesso imediato pelo celular ou computador.
+              </p>
               <div className="format-badges">
                 <span><Icon name="spark" /> Acesso imediato</span>
                 <span><Icon name="phone" /> Uso no celular</span>
@@ -259,10 +266,13 @@ function App() {
               </div>
             </div>
             <div className="promise-copy">
-              <SectionMarker number="05" label="Promessa" />
-              <h2>
-                Pare de Entrar em Pânico com Cada Sensação do Corpo: Use 30 Exercícios Práticos para Romper o Ciclo do Medo.
+              <SectionMarker number="5" />
+              <h2 className="section-title">
+                Pare de Entrar em Pânico com Cada Sensação do Corpo:
               </h2>
+              <p className="section-subheadline">
+                Use 30 Exercícios Práticos para Romper o Ciclo do Medo.
+              </p>
               <CheckoutButton />
             </div>
           </div>
@@ -271,10 +281,11 @@ function App() {
         <section className="section section--mechanism">
           <div className="container">
             <div className="mechanism-heading">
-              <SectionMarker number="06" label="Mecanismo" />
-              <h2>
-                Recalibração do Alarme Corporal: os 30 exercícios atuam sobre o ciclo em que a pessoa sente uma sensação corporal, interpreta como sinal de perigo, entra em estado de alerta, monitora ainda mais o corpo e percebe os sintomas com maior intensidade.
-              </h2>
+              <SectionMarker number="6" />
+              <h2 className="section-title">Recalibração do Alarme Corporal</h2>
+              <p className="section-subheadline">
+                os 30 exercícios atuam sobre o ciclo em que a pessoa sente uma sensação corporal, interpreta como sinal de perigo, entra em estado de alerta, monitora ainda mais o corpo e percebe os sintomas com maior intensidade.
+              </p>
             </div>
 
             <div className="cycle-map" aria-label="Ciclo de intensificação dos sintomas">
@@ -322,7 +333,8 @@ function App() {
         <section className="section section--bonuses">
           <div className="container">
             <div className="section-heading section-heading--centered">
-              <SectionMarker number="07" label="Bônus" />
+              <SectionMarker number="7" />
+              <h2 className="section-title">Bônus</h2>
             </div>
 
             <div className="bonus-grid">
@@ -367,11 +379,11 @@ function App() {
               </div>
 
               <div className="offer-card__content">
-                <SectionMarker number="08" label="Valor" />
+                <SectionMarker number="8" />
                 <div className="offer-price">
-                  <span>De <s>R$ 147</s> por</span>
+                  <h2>De <s>R$ 147</s></h2>
                   <strong>R$ 37,90</strong>
-                  <em>pagamento único.</em>
+                  <p>pagamento único.</p>
                 </div>
 
                 <ul className="offer-checklist">
@@ -404,9 +416,9 @@ function App() {
               <Icon name="shield" />
             </div>
             <div className="guarantee-copy">
-              <SectionMarker number="09" label="Garantia" />
-              <h2>Garantia Incondicional de 30 Dias.</h2>
-              <p>
+              <SectionMarker number="9" />
+              <h2 className="section-title">Garantia Incondicional de 30 Dias.</h2>
+              <p className="section-subheadline">
                 Se por qualquer motivo achar que o produto não é para você, devolvemos 100% do valor pago em até 30 dias. Sem perguntas, sem burocracia.
               </p>
               <CheckoutButton label="Quero iniciar com garantia de 30 dias" />

@@ -230,31 +230,52 @@ p {
 .section-marker {
   display: flex;
   align-items: center;
-  gap: 10px;
   margin-bottom: 18px;
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .section-marker span:first-child {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  letter-spacing: 0;
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid rgb(57 116 95 / 32%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 36%);
 }
 
 .hero h1 {
-  margin-bottom: 26px;
+  max-width: 720px;
+  margin-bottom: 14px;
   color: var(--blue);
-  font-size: clamp(34px, 8vw, 62px);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: clamp(32px, 4.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.section-title {
+  margin-bottom: 12px !important;
+  font-size: clamp(27px, 3.4vw, 36px) !important;
+  font-weight: 700;
+  line-height: 1.18 !important;
+}
+
+.section-subheadline {
+  max-width: 760px;
+  margin: 0 0 28px;
+  color: var(--blue-muted);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.hero__subheadline {
+  max-width: 650px;
+  margin-bottom: 24px;
 }
 
 .hero__micro-proof {
@@ -378,8 +399,8 @@ p {
 .section h2 {
   margin-bottom: 28px;
   color: var(--blue);
-  font-size: clamp(30px, 6vw, 52px);
-  line-height: 1.1;
+  font-size: clamp(27px, 3.4vw, 36px);
+  line-height: 1.18;
   letter-spacing: -0.025em;
 }
 
@@ -434,20 +455,19 @@ p {
 
 .carousel {
   width: 100%;
-  max-width: 530px;
+  max-width: 650px;
   margin-inline: auto;
   user-select: none;
 }
 
 .carousel__stage {
   display: grid;
-  min-height: 480px;
   place-items: center;
 }
 
 .carousel__figure {
   position: relative;
-  width: min(100%, 430px);
+  width: min(100%, 580px);
   margin: 0;
 }
 
@@ -578,8 +598,8 @@ p {
 }
 
 .section-heading--centered h2 {
-  font-size: clamp(27px, 5vw, 44px);
-  line-height: 1.24;
+  font-size: clamp(27px, 3.4vw, 36px);
+  line-height: 1.18;
 }
 
 .deliverable-ribbon {
@@ -615,23 +635,20 @@ p {
 }
 
 .carousel--gallery {
-  max-width: 870px;
-}
-
-.carousel--gallery .carousel__stage {
-  min-height: 430px;
+  max-width: 1060px;
 }
 
 .carousel__gallery-stack {
   display: grid;
   width: 100%;
-  grid-template-columns: 0.65fr 1fr 0.65fr;
+  grid-template-columns: 0.34fr minmax(0, 1.32fr) 0.34fr;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .carousel__figure--gallery {
   z-index: 2;
+  width: min(100%, 620px);
 }
 
 .carousel__page--side {
@@ -661,7 +678,7 @@ p {
 
 .device-composition {
   position: relative;
-  min-height: 510px;
+  min-height: 550px;
 }
 
 .device {
@@ -681,10 +698,10 @@ p {
 
 .device--desktop {
   z-index: 2;
-  top: 36px;
-  left: 0;
-  width: 86%;
-  aspect-ratio: 16 / 10;
+  top: 0;
+  left: 1%;
+  width: 94%;
+  aspect-ratio: 16 / 9;
   padding: 20px 6px 6px;
   border: 6px solid #173d48;
   border-radius: 16px;
@@ -711,19 +728,21 @@ p {
 }
 
 .device--phone {
-  z-index: 3;
-  right: 0;
-  bottom: 22px;
-  width: 35%;
-  aspect-ratio: 9 / 18;
+  z-index: 4;
+  right: 1%;
+  bottom: 0;
+  width: 32%;
+  aspect-ratio: 9 / 16;
   padding: 14px 5px 5px;
   border: 5px solid #173d48;
   border-radius: 24px;
+  background: #f7f2e8;
 }
 
 .device--phone img {
-  object-position: center;
-  transform: scale(2.1);
+  object-fit: cover;
+  object-position: center top;
+  transform: none;
 }
 
 .device__speaker {
@@ -740,13 +759,13 @@ p {
 
 .device-composition__print {
   position: absolute;
-  z-index: 1;
-  right: 5%;
+  z-index: 3;
+  left: 4%;
   bottom: 0;
   display: flex;
-  width: 52%;
+  width: 49%;
   gap: 8px;
-  transform: rotate(5deg);
+  transform: rotate(-3deg);
 }
 
 .device-composition__print img {
@@ -793,16 +812,13 @@ p {
 }
 
 .promise-copy .section-marker,
-.promise-copy h2 {
+.promise-copy h2,
+.promise-copy .section-subheadline {
   color: var(--white);
 }
 
 .promise-copy .section-marker span:first-child {
   color: #b9ded0;
-}
-
-.promise-copy h2 {
-  font-size: clamp(34px, 7vw, 62px);
 }
 
 .promise-visual {
@@ -896,9 +912,8 @@ p {
   justify-content: center;
 }
 
-.mechanism-heading h2 {
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.2;
+.mechanism-heading .section-subheadline {
+  margin-inline: auto;
 }
 
 .cycle-map {
@@ -1215,24 +1230,27 @@ p {
   margin-bottom: 26px;
 }
 
-.offer-price span {
+.offer-price h2 {
+  margin: 0 0 8px;
   color: var(--blue-muted);
-  font-size: 17px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .offer-price strong {
   color: var(--green);
   font-family: 'Lora', serif;
-  font-size: clamp(58px, 16vw, 88px);
+  font-size: clamp(42px, 8vw, 54px);
   line-height: 1.04;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
 }
 
-.offer-price em {
+.offer-price p {
+  margin: 6px 0 0;
   color: var(--blue);
-  font-size: 14px;
-  font-style: normal;
+  font-size: 18px;
   font-weight: 800;
 }
 
@@ -1348,8 +1366,8 @@ p {
 .guarantee-copy p {
   margin-bottom: 28px;
   color: var(--blue-muted);
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.6;
 }
 
 .site-footer {
@@ -1433,7 +1451,7 @@ p {
   }
 
   .hero h1 {
-    font-size: clamp(42px, 5.2vw, 66px);
+    font-size: clamp(38px, 4vw, 44px);
   }
 
   .hero__vsl {
@@ -1450,11 +1468,11 @@ p {
   }
 
   .carousel__stage {
-    min-height: 610px;
+    min-height: 0;
   }
 
   .carousel--gallery .carousel__stage {
-    min-height: 580px;
+    min-height: 0;
   }
 
   .deliverable-ribbon {
@@ -1553,7 +1571,16 @@ p {
   }
 
   .hero h1 {
-    font-size: 34px;
+    font-size: 32px;
+  }
+
+  .section-title {
+    font-size: 27px !important;
+  }
+
+  .section-subheadline {
+    font-size: 17px;
+    line-height: 1.52;
   }
 
   .trust-strip {
@@ -1567,30 +1594,30 @@ p {
   }
 
   .carousel__stage {
-    min-height: 440px;
+    min-height: 0;
   }
 
   .carousel__gallery-stack {
-    width: 126%;
-    margin-left: -13%;
-    grid-template-columns: 0.45fr 1fr 0.45fr;
-    gap: 8px;
+    width: 100%;
+    margin-left: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
   .carousel__page--side {
-    opacity: 0.32;
+    display: none;
   }
 
   .device-composition {
-    min-height: 390px;
+    min-height: 430px;
   }
 
   .device--desktop {
-    width: 91%;
+    width: 96%;
   }
 
   .device--phone {
-    width: 38%;
+    width: 34%;
   }
 
   .promise-visual {
@@ -1624,7 +1651,7 @@ p {
   }
 
   .offer-price strong {
-    font-size: 62px;
+    font-size: 42px;
   }
 }
 

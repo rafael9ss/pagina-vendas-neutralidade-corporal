@@ -21,25 +21,21 @@ export function Carousel({
   variant = 'single',
 }: CarouselProps) {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(prefersReducedMotion)
+  const [reducedMotion] = useState(prefersReducedMotion)
   const pointerStart = useRef<number | null>(null)
 
-  const goTo = useCallback(
-    (index: number, userInitiated = true) => {
-      setActive((index + items.length) % items.length)
-      if (userInitiated) setPaused(true)
-    },
-    [items.length],
-  )
+  const goTo = useCallback((index: number) => {
+    setActive((index + items.length) % items.length)
+  }, [items.length])
 
   useEffect(() => {
-    if (paused || items.length < 2) return
+    if (reducedMotion || items.length < 2) return
     const timer = window.setInterval(
       () => setActive((value) => (value + 1) % items.length),
       intervalMs,
     )
     return () => window.clearInterval(timer)
-  }, [intervalMs, items.length, paused])
+  }, [intervalMs, items.length, reducedMotion])
 
   const handlePointerDown = (event: React.PointerEvent) => {
     pointerStart.current = event.clientX
@@ -60,8 +56,6 @@ export function Carousel({
       aria-label={label}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      onMouseEnter={() => setPaused(true)}
-      onFocusCapture={() => setPaused(true)}
     >
       <div className="carousel__stage">
         {variant === 'gallery' ? (
@@ -143,7 +137,7 @@ export function Carousel({
       </div>
 
       <p className="carousel__hint">
-        {paused ? 'Navegue pelas páginas' : 'As páginas avançam automaticamente'}
+        {reducedMotion ? 'Navegue pelas páginas' : 'As páginas avançam automaticamente'}
       </p>
     </div>
   )

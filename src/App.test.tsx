@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { buildCheckoutUrl, salesPageConfig } from './config'
 
@@ -13,31 +13,31 @@ describe('Página de vendas', () => {
     )
 
     expect(markers).toEqual([
-      '01Dor principal',
-      '02Produto principal',
-      '03Entregáveis',
-      '04Formato',
-      '05Promessa',
-      '06Mecanismo',
-      '07Bônus',
-      '08Valor',
-      '09Garantia',
+      'SEÇÃO 1',
+      'SEÇÃO 2',
+      'SEÇÃO 3',
+      'SEÇÃO 4',
+      'SEÇÃO 5',
+      'SEÇÃO 6',
+      'SEÇÃO 7',
+      'SEÇÃO 8',
+      'SEÇÃO 9',
     ])
   })
 
   it('renderiza literalmente os textos comerciais principais', () => {
     render(<App />)
 
-    expect(
-      screen.getByText(
-        'Sentir sintomas físicos da ansiedade, interpretá-los como sinais de algo grave e entrar em um ciclo de medo, hipervigilância e checagem constante do corpo, mesmo após exames médicos normais.',
-      ),
-    ).toBeTruthy()
-    expect(
-      screen.getAllByText(
-        'Desafio 21 Dias — 30 Exercícios Práticos para Vencer os Sintomas Físicos da Ansiedade',
-      ).length,
-    ).toBeGreaterThanOrEqual(1)
+    expect(screen.getByRole('heading', {
+      name: 'Sentir sintomas físicos da ansiedade, interpretá-los como sinais de algo grave',
+    })).toBeTruthy()
+    expect(screen.getByText(
+      'e entrar em um ciclo de medo, hipervigilância e checagem constante do corpo, mesmo após exames médicos normais.',
+    )).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Desafio 21 Dias' })).toBeTruthy()
+    expect(screen.getByText(
+      '30 Exercícios Práticos para Vencer os Sintomas Físicos da Ansiedade',
+    )).toBeTruthy()
     expect(
       screen.getByText('Garantia Incondicional de 30 Dias.'),
     ).toBeTruthy()
@@ -98,5 +98,23 @@ describe('Página de vendas', () => {
     salesPageConfig.bonuses.forEach((bonus) => {
       expect(screen.getAllByText(bonus.title).length).toBeGreaterThan(0)
     })
+  })
+
+  it('avança o carrossel principal automaticamente', () => {
+    vi.useFakeTimers()
+    render(<App />)
+
+    expect(screen.getByRole('img', {
+      name: salesPageConfig.productPages[0].alt,
+    })).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(salesPageConfig.carouselIntervalMs)
+    })
+
+    expect(screen.getByRole('img', {
+      name: salesPageConfig.productPages[1].alt,
+    })).toBeTruthy()
+    vi.useRealTimers()
   })
 })
