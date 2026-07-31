@@ -6,7 +6,9 @@ export type ProductPage = {
 
 export type Bonus = {
   title: string
+  description: string
   value: string
+  cover: string
   visual: 'sos' | 'checklist' | 'night' | 'phrases' | 'map'
 }
 
@@ -107,27 +109,42 @@ export const salesPageConfig: SalesPageConfig = {
   bonuses: [
     {
       title: '10 Cartões SOS para Momentos de Corpo em Alerta',
+      description:
+        'Dez cartões de consulta rápida para orientar o que fazer quando o corpo entrar em estado de alerta.',
       value: 'R$ 37',
+      cover: '/bonus/bonus-sos.webp',
       visual: 'sos',
     },
     {
       title: 'Checklist de 8 Passos para Interromper a Checagem Corporal',
+      description:
+        'Um roteiro em oito passos para reconhecer e interromper o impulso de checar o corpo repetidamente.',
       value: 'R$ 27',
+      cover: '/bonus/bonus-checklist.webp',
       visual: 'checklist',
     },
     {
       title: '7 Práticas Noturnas para Reduzir a Hipervigilância Antes de Dormir',
+      description:
+        'Sete práticas organizadas para reduzir o estado de vigilância corporal antes de dormir.',
       value: 'R$ 37',
+      cover: '/bonus/bonus-noturno.webp',
       visual: 'night',
     },
     {
       title: '20 Frases de Reorientação para Momentos de Medo das Sensações Físicas',
+      description:
+        'Vinte frases curtas para reorientar a atenção quando o medo das sensações físicas aparecer.',
       value: 'R$ 27',
+      cover: '/bonus/bonus-frases.webp',
       visual: 'phrases',
     },
     {
       title: 'Mapa Visual do Ciclo do Medo: Sintoma → Interpretação → Alerta → Checagem',
+      description:
+        'Um mapa visual para identificar cada etapa do ciclo entre sintoma, interpretação, alerta e checagem.',
       value: 'R$ 47',
+      cover: '/bonus/bonus-mapa.webp',
       visual: 'map',
     },
   ],

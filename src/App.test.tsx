@@ -6,23 +6,13 @@ import { buildCheckoutUrl, salesPageConfig } from './config'
 afterEach(cleanup)
 
 describe('Página de vendas', () => {
-  it('mantém as nove seções na ordem definida', () => {
+  it('mantém as nove seções sem exibir marcadores editoriais', () => {
     render(<App />)
-    const markers = Array.from(document.querySelectorAll('.section-marker')).map(
-      (marker) => marker.textContent?.replace(/\s+/g, ' ').trim(),
-    )
+    const sections = document.querySelectorAll('main > section')
 
-    expect(markers).toEqual([
-      'SEÇÃO 1',
-      'SEÇÃO 2',
-      'SEÇÃO 3',
-      'SEÇÃO 4',
-      'SEÇÃO 5',
-      'SEÇÃO 6',
-      'SEÇÃO 7',
-      'SEÇÃO 8',
-      'SEÇÃO 9',
-    ])
+    expect(sections).toHaveLength(9)
+    expect(document.querySelector('.section-marker')).toBeNull()
+    expect(document.body.textContent).not.toMatch(/SEÇÃO\s+\d/)
   })
 
   it('renderiza literalmente os textos comerciais principais', () => {
@@ -67,7 +57,19 @@ describe('Página de vendas', () => {
       ),
     )
 
-    expect(checkoutLinks.length).toBeGreaterThanOrEqual(3)
+    expect(checkoutLinks.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('posiciona o primeiro CTA de compra imediatamente abaixo da VSL', () => {
+    render(<App />)
+    const heroVsl = document.querySelector('.hero__vsl')
+    const children = Array.from(heroVsl?.children ?? [])
+
+    expect(children[0].classList.contains('vsl-shell')).toBe(true)
+    expect(children[1].classList.contains('cta--hero')).toBe(true)
+    expect((children[1] as HTMLAnchorElement).href).toMatch(
+      /^https:\/\/checkout\.payt\.com\.br\//,
+    )
   })
 
   it('propaga UTMs e fbclid sem copiar parâmetros alheios', () => {

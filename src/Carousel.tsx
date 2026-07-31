@@ -21,7 +21,16 @@ export function Carousel({
 
   useEffect(() => {
     const track = trackRef.current
-    if (!track || typeof track.animate !== 'function') return
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (
+      !track ||
+      typeof track.animate !== 'function' ||
+      prefersReducedMotion
+    ) {
+      return
+    }
 
     let motion: Animation | undefined
     let resizeFrame = 0
