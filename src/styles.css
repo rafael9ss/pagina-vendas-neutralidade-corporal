@@ -247,9 +247,25 @@ p {
 }
 
 .hero__subheadline {
+  display: grid;
   max-width: 650px;
+  gap: 14px;
   margin-bottom: 24px;
-  white-space: pre-wrap;
+}
+
+.hero__subheadline strong {
+  color: var(--green-dark);
+  font-size: 0.95em;
+  font-weight: 800;
+}
+
+.hero__medical-note {
+  max-width: 620px;
+  margin: -10px auto 22px;
+  color: var(--blue-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .hero__micro-proof {
@@ -1214,15 +1230,29 @@ p {
 }
 
 .offer-price h2 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--blue-muted);
   font-family: 'Manrope', sans-serif;
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.offer-price strong {
+.offer-price__installments {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 9px;
+  color: var(--green);
+}
+
+.offer-price__installments span {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.offer-price__installments strong {
   color: var(--green);
   font-family: 'Lora', serif;
   font-size: clamp(42px, 8vw, 54px);
@@ -1230,11 +1260,11 @@ p {
   letter-spacing: -0.035em;
 }
 
-.offer-price p {
-  margin: 6px 0 0;
+.offer-price__cash {
+  margin: 10px 0 0;
   color: var(--blue);
-  font-size: 18px;
-  font-weight: 800;
+  font-size: clamp(16px, 2.5vw, 19px);
+  font-weight: 700;
 }
 
 .offer-checklist {
@@ -1624,7 +1654,7 @@ p {
     padding: 20px 12px;
   }
 
-  .offer-price strong {
+  .offer-price__installments strong {
     font-size: 42px;
   }
 }

@@ -19,10 +19,14 @@ describe('Página de vendas', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', {
-      name: 'Seu corpo não está com defeito. Ele está preso num ciclo de alerta que você mesmo, sem querer, alimenta.',
+      name: 'Um desafio prático de 21 dias, baseado em técnicas terapêuticas e medicinais, para reduzir a ansiedade, acalmar o corpo e recuperar sua rotina.',
     })).toBeTruthy()
     expect(screen.getByText(
-      /Esse padrão tem nome\s+e tem saída\. Mas não pelo caminho que você está tentando\./,
+      'Ansiedade não se vence com mais remédios tarja preta. Ela se vence com técnicas certas, aplicadas com constância e direção.',
+    )).toBeTruthy()
+    expect(screen.getByText('👇 Veja o vídeo abaixo 👇')).toBeTruthy()
+    expect(screen.getByText(
+      'Não interrompa ou altere medicamentos sem orientação profissional.',
     )).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Desafio 21 Dias' })).toBeTruthy()
     expect(screen.getByText(
@@ -58,6 +62,17 @@ describe('Página de vendas', () => {
     )
 
     expect(checkoutLinks.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('destaca o parcelamento antes do preço à vista na oferta', () => {
+    render(<App />)
+    const offerPrice = document.querySelector('.offer-price')
+
+    expect(offerPrice?.textContent).toContain('10x deR$ 3,79')
+    expect(offerPrice?.textContent).toContain('ou R$ 37,90 à vista')
+    expect(
+      offerPrice?.querySelector('.offer-price__installments'),
+    ).toBeTruthy()
   })
 
   it('posiciona o primeiro CTA de compra imediatamente abaixo da VSL', () => {

@@ -182,12 +182,13 @@ function App() {
           <div className="hero__decor hero__decor--two" aria-hidden="true" />
           <div className="container hero__grid">
             <div className="hero__copy">
-              <h1>
-                <span>Seu corpo não está com defeito. Ele está preso num ciclo de alerta</span>{' '}
-                <em>que você mesmo, sem querer, alimenta.</em>
-              </h1>
+              <h1>Um desafio prático de 21 dias, baseado em técnicas terapêuticas e medicinais, para reduzir a ansiedade, acalmar o corpo e recuperar sua rotina.</h1>
               <p className="section-subheadline hero__subheadline">
-                {'Esse padrão tem nome  e tem saída. Mas não pelo caminho que você está tentando.'}
+                <span>Ansiedade não se vence com mais remédios tarja preta. Ela se vence com técnicas certas, aplicadas com constância e direção.</span>
+                <strong>👇 Veja o vídeo abaixo 👇</strong>
+              </p>
+              <p className="hero__medical-note">
+                Não interrompa ou altere medicamentos sem orientação profissional.
               </p>
               <div className="hero__micro-proof" aria-hidden="true">
                 <Icon name="heart" />
@@ -412,8 +413,11 @@ function App() {
               <div className="offer-card__content">
                 <div className="offer-price">
                   <h2>De <s>R$ 147</s></h2>
-                  <strong>R$ 37,90</strong>
-                  <p>pagamento único.</p>
+                  <div className="offer-price__installments">
+                    <span>10x de</span>
+                    <strong>R$ 3,79</strong>
+                  </div>
+                  <p className="offer-price__cash">ou R$ 37,90 à vista</p>
                 </div>
 
                 <ul className="offer-checklist">
