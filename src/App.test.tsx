@@ -53,15 +53,23 @@ describe('Página de vendas', () => {
     ).toHaveProperty('href', expect.stringMatching(/#oferta$/))
   })
 
-  it('mantém os CTAs comerciais apontando para o checkout', () => {
+  it('mantém somente o CTA da oferta apontando para o checkout', () => {
     render(<App />)
     const checkoutLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>(
         `a[href^="${salesPageConfig.checkoutUrl}"]`,
       ),
     )
+    const offerLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('a.cta[href="#oferta"]'),
+    )
+    const allCtas = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('a.cta'),
+    )
 
-    expect(checkoutLinks.length).toBeGreaterThanOrEqual(4)
+    expect(checkoutLinks).toHaveLength(1)
+    expect(checkoutLinks[0].classList.contains('cta--offer')).toBe(true)
+    expect(offerLinks).toHaveLength(allCtas.length - 1)
   })
 
   it('destaca o parcelamento antes do preço à vista na oferta', () => {
@@ -75,16 +83,14 @@ describe('Página de vendas', () => {
     ).toBeTruthy()
   })
 
-  it('posiciona o primeiro CTA de compra imediatamente abaixo da VSL', () => {
+  it('posiciona o primeiro CTA para a oferta imediatamente abaixo da VSL', () => {
     render(<App />)
     const heroVsl = document.querySelector('.hero__vsl')
     const children = Array.from(heroVsl?.children ?? [])
 
     expect(children[0].classList.contains('vsl-shell')).toBe(true)
     expect(children[1].classList.contains('cta--hero')).toBe(true)
-    expect((children[1] as HTMLAnchorElement).href).toMatch(
-      /^https:\/\/checkout\.payt\.com\.br\//,
-    )
+    expect((children[1] as HTMLAnchorElement).href).toMatch(/#oferta$/)
   })
 
   it('propaga UTMs e fbclid sem copiar parâmetros alheios', () => {

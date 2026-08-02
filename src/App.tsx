@@ -20,9 +20,15 @@ function CheckoutButton({
   )
 }
 
-function OfferAnchorButton({ label = checkoutLabel }: { label?: string }) {
+function OfferAnchorButton({
+  className = '',
+  label = checkoutLabel,
+}: {
+  className?: string
+  label?: string
+}) {
   return (
-    <a className="cta" href="#oferta">
+    <a className={`cta ${className}`} href="#oferta">
       <span>{label}</span>
       <Icon name="arrow" />
     </a>
@@ -200,7 +206,7 @@ function App() {
             </div>
             <div className="hero__vsl">
               <VslPlayer />
-              <CheckoutButton
+              <OfferAnchorButton
                 className="cta--hero cta--pulse"
                 label="Quero iniciar o Desafio 21 Dias"
               />
@@ -321,7 +327,7 @@ function App() {
               <p className="section-subheadline">
                 Use 30 Exercícios Práticos para Romper o Ciclo do Medo.
               </p>
-              <CheckoutButton />
+              <OfferAnchorButton />
             </div>
           </div>
         </section>
@@ -454,7 +460,7 @@ function App() {
               <p className="section-subheadline">
                 Se por qualquer motivo achar que o produto não é para você, devolvemos 100% do valor pago em até 30 dias. Sem perguntas, sem burocracia.
               </p>
-              <CheckoutButton label="Quero iniciar com garantia de 30 dias" />
+              <OfferAnchorButton label="Quero iniciar com garantia de 30 dias" />
             </div>
           </div>
         </section>
