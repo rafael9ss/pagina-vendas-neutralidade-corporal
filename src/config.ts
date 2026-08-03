@@ -23,6 +23,7 @@ export type SalesPageConfig = {
     provider: 'vturb'
     videoId: string
     scriptUrl: string
+    revealContentAtSeconds: number
   }
   productPages: ProductPage[]
   galleryPages: ProductPage[]
@@ -41,6 +42,7 @@ export const salesPageConfig: SalesPageConfig = {
     videoId: '6a66bd843eea741324eeac37',
     scriptUrl:
       'https://scripts.converteai.net/ee3539c6-9d17-493b-9d92-108a3674d07b/players/6a66bd843eea741324eeac37/v4/player.js',
+    revealContentAtSeconds: 335,
   },
   productPages: [
     {

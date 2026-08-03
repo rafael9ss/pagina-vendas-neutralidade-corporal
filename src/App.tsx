@@ -206,16 +206,18 @@ function App() {
             </div>
             <div className="hero__vsl">
               <VslPlayer />
-              <OfferAnchorButton
-                className="cta--hero cta--pulse"
-                label="Quero iniciar o Desafio 21 Dias"
-              />
-              <TrustStrip />
+              <div className="vsl-delayed vsl-delayed--hero">
+                <OfferAnchorButton
+                  className="cta--hero cta--pulse"
+                  label="Quero iniciar o Desafio 21 Dias"
+                />
+                <TrustStrip />
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="section section--product">
+        <section className="section section--product vsl-delayed">
           <div className="container split split--product">
             <div className="section-copy">
               <h2 className="section-title">Desafio 21 Dias</h2>
@@ -232,7 +234,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--deliverables" id="entregaveis">
+        <section className="section section--deliverables vsl-delayed" id="entregaveis">
           <div className="container">
             <div className="section-heading section-heading--centered">
               <h2 className="section-title">
@@ -278,7 +280,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--format" id="formatos">
+        <section className="section section--format vsl-delayed" id="formatos">
           <div className="container split split--format">
             <DeviceComposition />
             <div className="section-copy">
@@ -296,7 +298,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--promise">
+        <section className="section section--promise vsl-delayed">
           <div className="container promise-grid">
             <div className="promise-visual">
               <div className="book-mockup book-mockup--main">
@@ -332,7 +334,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--mechanism">
+        <section className="section section--mechanism vsl-delayed">
           <div className="container">
             <div className="mechanism-heading">
               <h2 className="section-title">Recalibração do Alarme Corporal</h2>
@@ -383,7 +385,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--bonuses" id="bonus">
+        <section className="section section--bonuses vsl-delayed" id="bonus">
           <div className="container">
             <div className="section-heading section-heading--centered">
               <h2 className="section-title">Bônus</h2>
@@ -409,7 +411,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--offer" id="oferta">
+        <section className="section section--offer vsl-delayed" id="oferta">
           <div className="container">
             <div className="offer-card">
               <div className="offer-card__visual">
@@ -448,7 +450,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--guarantee">
+        <section className="section section--guarantee vsl-delayed">
           <div className="container guarantee-card">
             <div className="guarantee-seal" aria-hidden="true">
               <span>30</span>
@@ -466,7 +468,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer vsl-delayed">
         <span>Neutralidade Corporal</span>
         <strong>Desafio 21 Dias</strong>
       </footer>
