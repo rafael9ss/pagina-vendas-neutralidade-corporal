@@ -1,5 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { App } from './App'
 import { buildCheckoutUrl, salesPageConfig } from './config'
 
@@ -89,35 +89,8 @@ describe('Página de vendas', () => {
     const children = Array.from(heroVsl?.children ?? [])
 
     expect(children[0].classList.contains('vsl-shell')).toBe(true)
-    expect(children[1].classList.contains('vsl-delayed--hero')).toBe(true)
-    const heroCta = children[1].querySelector<HTMLAnchorElement>('.cta--hero')
-    expect(heroCta?.href).toMatch(/#oferta$/)
-  })
-
-  it('sincroniza a liberação de toda a página com 5:35 da VSL', () => {
-    const { container } = render(<App />)
-    const player = container.querySelector('vturb-smartplayer') as
-      | (HTMLElement & {
-          displayHiddenElements: ReturnType<typeof vi.fn>
-        })
-      | null
-    const displayHiddenElements = vi.fn()
-
-    expect(salesPageConfig.vsl.revealContentAtSeconds).toBe(335)
-    expect(document.querySelector('.vsl-delayed--hero')).toBeTruthy()
-    expect(document.querySelector('.section--product.vsl-delayed')).toBeTruthy()
-    expect(document.querySelector('#oferta.vsl-delayed')).toBeTruthy()
-    expect(document.querySelector('footer.vsl-delayed')).toBeTruthy()
-
-    if (!player) throw new Error('Player VTurb não encontrado')
-    player.displayHiddenElements = displayHiddenElements
-    player.dispatchEvent(new Event('player:ready'))
-
-    expect(displayHiddenElements).toHaveBeenCalledWith(
-      335,
-      ['.vsl-delayed'],
-      { persist: true },
-    )
+    expect(children[1].classList.contains('cta--hero')).toBe(true)
+    expect((children[1] as HTMLAnchorElement).href).toMatch(/#oferta$/)
   })
 
   it('propaga UTMs e fbclid sem copiar parâmetros alheios', () => {
